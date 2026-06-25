@@ -11,53 +11,85 @@ Gain more practical experience by using this repository that contains a Python W
 1. Enable your [GitHub Copilot service](https://github.com/github-copilot/signup)
 1. Open [this repository with Codespaces](https://codespaces.new/MicrosoftDocs/mslearn-copilot-codespaces-python)
 
-## 💪🏽 Exercise
-The current API is not exposing country/{country} which needs to be implemented to list cities. The route should allow only GET HTTP requests with a JSON response providing information from the historical high and low for that country, city, and given month.
+## Quick Start
 
-As with any implementation, this addition should include at least one test function to work with the pytest runner and test framework. 
+Use these steps to run the API locally in a few minutes.
 
-### 🛠 Step 1: Add a new route 
-On our first exercise we will create a new route in our API. Go to the main.py file, and by using the inline chat with the following command `ctrl` + `i` (on Windows) or  `cmd` + `i`(on Mac) ask GitHub Copilot to help you create a new API that shows you the cities of a country. 
+### 1. Prerequisites
 
-`> Create a new route that exposes the cities of a country.`
+Install the following tools:
 
+1. Python 3.10+
+1. pip
 
-This prompt should give you something similar like this:
+### 2. Clone the repository
 
-
-```python
-# Create a new route that exposes the cities of a country:
-@app.get('/countries/{country}')
-def cities(country: str):
-    return list(data[country].keys())
-
+```bash
+git clone https://github.com/MicrosoftDocs/mslearn-advanced-copilot.git
+cd mslearn-advanced-copilot
 ```
-Note: Try your new route and refine your prompt until the result is as desired.
 
-### 🔎 Step 2: Create a test
-Now that you have created a new route, let's create a test with Copilot Chat for this route that uses Spain as the country. Remember to select your code and ask Copilot Chat to help you with this specific API that we just have created.
+### 3. Create and activate a virtual environment
 
-`> /tests help me to create a new test for this route that uses Spain as the country.`
+Linux/macOS:
 
-![Copilot Chat image example](./images/ideascopilot.png)
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+```
 
+Windows (PowerShell):
 
-Once Copilot has helped you to create your test, try it. If this is not functioning as expected, feel free to share those details with Copilot in the chat. For example:
+```powershell
+python -m venv .venv
+.venv\Scripts\Activate.ps1
+```
 
-`> This test is not quite right, it is not including cities that doesn't exist. Only Seville is part of the API.`
+### 4. Install dependencies
 
+```bash
+pip install -r requirements.txt
+```
 
-It should give you another solution. Keep trying until you achieve the desired result.
+### 5. Run the API
 
-### 🐍 Step 3: Use an agent to write the project
-During this step we will be using an agent (workspace) to write the project documentation on how to run this project. In the GitHub Copilot Chat, we will try the following prompt:
+```bash
+uvicorn main:app --reload
+```
 
-`> @workspace help me to use an agent to write the project documentation on how to run it .`
+Once started, open:
 
-Finally, verify the new endpoint is working by trying it out by going to the `/docs` endpoint and confirming that the endpoint shows up.
+1. http://127.0.0.1:8000/ (redirects to docs)
+1. http://127.0.0.1:8000/docs (interactive Swagger UI)
 
+### 6. Run tests
 
-🚀 Congratulations, through the exercise, you haven't only used copilot to generate code but also done it in an interactive and fun way! You can use GitHub Copilot to not only generate code, but write documentation, test your applications and more.
+```bash
+pytest -q
+```
+
+## API Endpoints
+
+The project exposes these routes:
+
+1. `GET /` - redirects to API docs
+1. `GET /countries` - returns available countries
+1. `GET /countries/{country}` - returns available cities for a country
+1. `GET /countries/{country}/{city}/{month}` - returns weather data for that city and month
+
+Example requests:
+
+```bash
+curl http://127.0.0.1:8000/countries
+curl http://127.0.0.1:8000/countries/Spain
+curl http://127.0.0.1:8000/countries/Spain/Seville/January
+```
+
+## Troubleshooting
+
+1. If `uvicorn` is not found, activate your virtual environment and reinstall dependencies.
+1. If a route fails with country/city/month values, verify supported values first using `/countries` and `/countries/{country}`.
+1. If tests fail because dependencies are missing, rerun `pip install -r requirements.txt`.
 
 
 

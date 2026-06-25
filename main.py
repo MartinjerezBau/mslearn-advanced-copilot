@@ -31,6 +31,11 @@ def countries():
     return list(data.keys())
 
 
+@app.get('/countries/{country}')
+def cities(country: str):
+    return list(data[country].keys())
+
+
 @app.get('/countries/{country}/{city}/{month}')
 def monthly_average(country: str, city: str, month: str):
     return data[country][city][month]
@@ -39,3 +44,7 @@ def monthly_average(country: str, city: str, month: str):
 openapi_schema = app.openapi()
 with open(join(wellknown_path, "openapi.json"), "w") as f:
     json.dump(openapi_schema, f)
+
+# with open("file.txt", "r") as file:
+#     # Read the file and print the content
+#     contents = file.read()
